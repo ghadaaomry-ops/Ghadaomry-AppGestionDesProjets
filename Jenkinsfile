@@ -35,6 +35,7 @@ pipeline {
             }
         }
 
+    
         stage('Docker Push') {
             steps {
                 sh 'docker push ghadaaomry/backend:1.0.0'
