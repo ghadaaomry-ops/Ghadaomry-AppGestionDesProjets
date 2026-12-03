@@ -22,7 +22,9 @@ pipeline {
         stage('SonarQube Analysis') {
             steps {
                 dir('backend') {
-                    sh 'mvn sonar:sonar'
+                    withSonarQubeEnv('sonarqube') {
+                        sh 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=Ghadaomry-AppGestionDesProjets'
+                    }
                 }
             }
         }
